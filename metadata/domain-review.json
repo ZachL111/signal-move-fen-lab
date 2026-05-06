@@ -1,0 +1,73 @@
+{
+  "repo": "signal-move-fen-lab",
+  "language": "Elixir",
+  "category": "Chess and game engines",
+  "goal": "Build an Elixir toolkit that studies fen behavior through node-edge fixtures, with cycle and reachability reports and no network dependency.",
+  "review_model": {
+    "terms": [
+      "position pressure",
+      "move ordering",
+      "search width",
+      "endgame risk"
+    ],
+    "lanes": [
+      "ship",
+      "watch",
+      "hold"
+    ],
+    "score": "signal * 2 + slack + confidence - drag * 3",
+    "purpose": "surface the domain-specific cases that need the most careful review"
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "focus": "position pressure",
+      "signal": 78,
+      "slack": 43,
+      "drag": 22,
+      "confidence": 91,
+      "score": 224,
+      "lane": "ship"
+    },
+    {
+      "name": "stress",
+      "focus": "move ordering",
+      "signal": 52,
+      "slack": 43,
+      "drag": 26,
+      "confidence": 69,
+      "score": 138,
+      "lane": "watch"
+    },
+    {
+      "name": "edge",
+      "focus": "search width",
+      "signal": 72,
+      "slack": 45,
+      "drag": 14,
+      "confidence": 76,
+      "score": 223,
+      "lane": "ship"
+    },
+    {
+      "name": "recovery",
+      "focus": "endgame risk",
+      "signal": 52,
+      "slack": 41,
+      "drag": 29,
+      "confidence": 65,
+      "score": 123,
+      "lane": "watch"
+    },
+    {
+      "name": "stale",
+      "focus": "position pressure",
+      "signal": 78,
+      "slack": 34,
+      "drag": 22,
+      "confidence": 87,
+      "score": 211,
+      "lane": "ship"
+    }
+  ]
+}

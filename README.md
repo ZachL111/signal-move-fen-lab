@@ -1,68 +1,40 @@
 # signal-move-fen-lab
 
-`signal-move-fen-lab` is a focused Elixir codebase around build an Elixir toolkit that studies fen behavior through node-edge fixtures, with cycle and reachability reports and no network dependency. It is meant to be easy to inspect, run, and extend without a hosted service.
+`signal-move-fen-lab` is a Elixir project in chess and game engines. Its focus is to build an Elixir toolkit that studies fen behavior through node-edge fixtures, with cycle and reachability reports and no network dependency.
 
-## Signal Move Fen Lab Walkthrough
+## Purpose
 
-I would read the project from the outside in: command, fixture, model, then roadmap. That keeps the chess and game engines idea grounded in files that can be checked locally.
+The point is to make a small domain rule concrete enough that a reader can change it and immediately see what broke.
 
-## Reason For The Project
+## Signal Move Fen Lab Review Notes
 
-The goal is to capture the core behavior in code and make the surrounding assumptions obvious. A reader should be able to run the verifier, open the fixtures, and understand why each decision was made.
+The first comparison I would make is `position pressure` against `endgame risk` because it shows where the rule is most opinionated.
 
-## Where Things Live
+## What Is Covered
 
-- `lib`: library code
-- `test`: language test directory
-- `fixtures`: compact golden scenarios
-- `examples`: expanded scenario set
-- `metadata`: project constants and verification metadata
-- `docs`: operations and extension notes
-- `scripts`: local verification and audit commands
+- `fixtures/domain_review.csv` adds cases for position pressure and move ordering.
+- `metadata/domain-review.json` records the same cases in structured form.
+- `config/review-profile.json` captures the read order and the two review questions.
+- `examples/signal-move-fen-walkthrough.md` walks through the case spread.
+- The Elixir code includes a review path for `position pressure` and `endgame risk`.
+- `docs/field-notes.md` explains the strongest and weakest cases.
 
-## Capabilities
+## Implementation Notes
 
-- Includes extended examples for turn flow, including `surge` and `degraded`.
-- Documents search limits tradeoffs in `docs/operations.md`.
-- Runs locally with a single verification command and no external credentials.
-- Stores project constants and verification metadata in `metadata/project.json`.
-- Adds a repository audit script that checks structure before running the language verifier.
+The core code exposes a scoring path and the added review layer uses `signal`, `slack`, `drag`, and `confidence`. The domain terms are `position pressure`, `move ordering`, `search width`, and `endgame risk`.
 
-## How It Is Put Together
+The added Elixir path is deliberately direct, with fixtures doing most of the explaining.
 
-The design is intentionally direct: parse or construct a signal, score it, classify it, and verify the expected branch. This makes the repository useful for studying chess and game engines behavior without needing a service or database unless the language project itself is SQL. The Elixir project uses Mix and ExUnit with clear data maps for each scenario.
-
-## Getting It Running
-
-The only required setup is the local Elixir toolchain. After cloning, stay in the repo root so fixture paths resolve correctly.
-
-## Data Notes
-
-The extended cases are not random smoke tests. `degraded` keeps pressure on the review path, while `surge` shows the model when capacity and weight are strong enough to clear the threshold.
-
-## Command Examples
+## Command
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1
 ```
 
-This runs the language-level build or test path against the compact fixture set.
+## Audit Path
 
-## Check The Work
+The verifier is intentionally local. It should fail if the fixture score math, lane assignment, or language-specific test drifts.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit.ps1
-```
+## Limits
 
-The audit command checks repository structure and README constraints before it delegates to the verifier.
-
-## Possible Extensions
-
-- Add malformed input fixtures so the failure path is as visible as the happy path.
-- Split the scoring constants into a typed configuration object and validate it before use.
-- Add a comparison mode that shows how decisions change when one signal is adjusted.
-- Add one more chess and game engines fixture that focuses on a malformed or borderline input.
-
-## Tradeoffs
-
-The repository favors determinism over breadth. It does not pull live data, keep secrets, or depend on network access for verification.
+The repository is intentionally scoped to local checks. I would expand it by adding adversarial fixtures before adding features.

@@ -1,0 +1,6 @@
+name,focus,signal,slack,drag,confidence,score,lane
+baseline,position pressure,78,43,22,91,224,ship
+stress,move ordering,52,43,26,69,138,watch
+edge,search width,72,45,14,76,223,ship
+recovery,endgame risk,52,41,29,65,123,watch
+stale,position pressure,78,34,22,87,211,ship
