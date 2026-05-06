@@ -1,0 +1,7 @@
+name,demand,capacity,latency,risk,weight,score,decision,reason
+baseline,68,88,20,13,8,152,review,chess and game engines baseline scenario exercises the review path for bounded failure handling
+pressure,82,75,30,20,9,114,review,chess and game engines pressure scenario exercises the review path for bounded failure handling
+surge,104,100,18,14,14,268,accept,chess and game engines surge scenario keeps the local fixture within the modeled acceptance band
+degraded,64,57,32,25,8,29,review,chess and game engines degraded scenario exercises the review path for bounded failure handling
+recovery,85,106,16,10,11,243,accept,chess and game engines recovery scenario keeps the local fixture within the modeled acceptance band
+boundary,75,81,25,16,7,127,review,chess and game engines boundary scenario exercises the review path for bounded failure handling
